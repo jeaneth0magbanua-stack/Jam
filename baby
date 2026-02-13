@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at top, #ffb3c6, #ff4d6d);
+    overflow: hidden;
+    font-family: "Georgia", serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.8);
+    font-size: 20px;
+    animation: float 8s linear infinite;
+}
+
+@keyframes float {
+    from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Card */
+.card {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    width: 420px;
+    max-width: 90%;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(255,0,80,0.5);
+    animation: pop 1s ease;
+    z-index: 2;
+}
+
+@keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+h1 {
+    color: #ff4d6d;
+    text-shadow: 0 0 10px pink;
+}
+
+button {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,0,80,0.5);
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px rgba(255,0,80,0.8);
+}
+
+#gift {
+    display: none;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(30px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+
+.glow {
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px pink; }
+    to { text-shadow: 0 0 30px hotpink; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1 class="glow">💌 For My Valentine 💌</h1>
+    <p id="intro">Click the heart to open your surprise</p>
+
+    <button onclick="openGift()">❤️ Open ❤️</button>
+
+    <div id="gift">
+        <p>
+            I used to think love was pain, sacrifice, and endurance…  
+            but you taught me that love is warmth, safety, and peace.
+        </p>
+        <p class="glow">
+            You are my favorite place in this world.
+        </p>
+        <p>🌹 I love you, always 🌹</p>
+    </div>
+</div>
+
+<script>
+function openGift(){
+    document.getElementById("gift").style.display = "block";
+    document.getElementById("intro").style.display = "none";
+
+    // Burst of hearts
+    for(let i=0;i<30;i++){
+        createHeart();
+    }
+}
+
+// Floating hearts generator
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = Math.random()*30 + 10 + "px";
+    heart.style.animationDuration = Math.random()*5 + 5 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>heart.remove(),8000);
+}
+
+// Continuous background hearts
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
